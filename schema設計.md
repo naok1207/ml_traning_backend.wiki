@@ -34,7 +34,7 @@ Panel
 
 has_many tasks
 
-has_one task_priority
+has_many ranks, as: :rankable
 
 ***
 
@@ -48,7 +48,7 @@ Task
 
 belongs_to: user
 
-belongs_to: project
+belongs_to: panel
 
 belongs_to: parent, class: Task
 
@@ -57,6 +57,8 @@ has_many: task_label_relations
 has_many: labels, through: task_label_relations
 
 has_many: sub_tasks, class: Task, foreign_key: parent_id
+
+has_many: ranks, as: :rankable
 
 ***
 
@@ -88,18 +90,19 @@ unique task_id, label_id
 
 ***
 
-TaskPriority
+Rank
 |Column|Type|option|
 |-|-|-|
-|project_id|integer||
+|rankable_id|integer||
+|rankable_type|string|
 |task_id|integer||
 |next_id|integer||
 
-belongs_to project
+belongs_to rankable, polymorphic: true
 
 unique project_id, task_id, next_id
 
-project.task_priorities
+panel.priorities
 
 #=> [{ task_id, next_id }, { task_id, next_id }, { task_id, next_id }]
 
@@ -107,12 +110,12 @@ project.task_priorities
 
 以下のようにデータの更新はする予定
 ```
-TaskPriority.add_priority(task_id, target_id) do
+TaskPriority.add_priority(panel_id, task_id, target_id) do
  並び順への差込 task_id, target_idを使う
  [{ 1, 3 }, { 3, 4 }] -> [{ 1, 5 }, { 5, 3 }, { 3, 4 }]
 end
 
-TaskPriority.delete_priority(task_id) do
+TaskPriority.delete_priority(panel_id, target_panel_id, task_id, target_task_id) do
  並び順への差込 task_id, next_idを使う
  [{ 1, 2 }, { 2, 3 }, { 3, 4 }] -> [{ 1, 3 }, { 3, 4 }] 
 end
