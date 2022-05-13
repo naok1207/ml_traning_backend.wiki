@@ -12,9 +12,7 @@ Project
 |-|-|-|
 |name|string||
 
-has_one task_priority
-
-has_many tasks
+has_many panels
 
 unique user_id, name
 
@@ -26,6 +24,16 @@ belongs_to user
 belongs_to project
 
 unique user, project
+
+***
+
+Panel
+|Column|Type|Option|
+|-|-|-|
+|name|string||
+
+has_many tasks
+has_one task_priority
 
 ***
 
@@ -82,6 +90,34 @@ unique task_id, label_id
 TaskPriority
 |Column|Type|option|
 |-|-|-|
-|priority|string|json|
+|project_id|integer||
+|task_id|integer||
+|next_id|integer||
 
 belongs_to project
+
+unique project_id, task_id, next_id
+
+project.task_priorities
+
+#=> [{ task_id, next_id }, { task_id, next_id }, { task_id, next_id }]
+
+フロント側でmapを回して配列を作成し直す。
+
+以下のようにデータの更新はする予定
+```
+TaskPriority.add_priority(task_id, target_id) do
+ 並び順への差込 task_id, target_idを使う
+ [{ 1, 3 }, { 3, 4 }] -> [{ 1, 5 }, { 5, 3 }, { 3, 4 }]
+end
+
+TaskPriority.delete_priority(task_id) do
+ 並び順への差込 task_id, next_idを使う
+ [{ 1, 2 }, { 2, 3 }, { 3, 4 }] -> [{ 1, 3 }, { 3, 4 }] 
+end
+
+TaskPriority.update_priority(task_id, target_id) do
+ 　self.delete_priority(task_id)
+ 　self.add_priority(task_id, target_id)
+end
+```
