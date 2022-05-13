@@ -125,3 +125,11 @@ TaskPriority.update_priority(task_id, target_id) do
  　self.add_priority(task_id, target_id)
 end
 ```
+
+このやり方だと ユーザのタスクのみ切り出したいっとなったときに並び替えができない可能性がある
+```
+存在する配列
+[{ 1, 2 }, { 2, 3 }, { 3, 4 }]
+実際の取得するid
+[1, 3]
+```
