@@ -100,7 +100,7 @@ Rank
 
 belongs_to rankable, polymorphic: true
 
-unique project_id, task_id, next_id
+unique rankable_id, rankable_type, task_id, next_id
 
 panel.priorities
 
