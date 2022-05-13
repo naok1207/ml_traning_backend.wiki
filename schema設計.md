@@ -33,6 +33,7 @@ Panel
 |name|string||
 
 has_many tasks
+
 has_one task_priority
 
 ***
