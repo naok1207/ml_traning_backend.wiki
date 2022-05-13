@@ -12,7 +12,20 @@ Project
 |-|-|-|
 |name|string||
 
+has_one task_priority
+
+has_many tasks
+
 unique user_id, name
+
+***
+
+UserProjectRelation
+
+belongs_to user
+belongs_to project
+
+unique user, project
 
 ***
 
@@ -64,6 +77,11 @@ belongs_to: label
 
 unique task_id, label_id
 
-
 ***
 
+TaskPriority
+|Column|Type|option|
+|-|-|-|
+|priority|string|json|
+
+belongs_to project
