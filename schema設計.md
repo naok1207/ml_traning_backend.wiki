@@ -63,3 +63,7 @@ belongs_to: task
 belongs_to: label
 
 unique task_id, label_id
+
+
+***
+
