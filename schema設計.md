@@ -5,24 +5,6 @@ User
 |email|string|unique|
 |...|||
 
-UserProjectRelation
-
-belongs_to user
-belongs_to panel
-
-unique user, panel
-
-***
-
-Panel
-|Column|Type|Option|
-|-|-|-|
-|name|string||
-
-has_many tasks
-
-has_many ranks, as: :rankable
-
 ***
 
 Task
@@ -45,6 +27,7 @@ has_many: labels, through: task_label_relations
 
 has_many: sub_tasks, class: Task, foreign_key: parent_id
 
+ranked-model
 ***
 
 Label
